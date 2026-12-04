@@ -53,6 +53,77 @@
   margin: 32px auto; /* 上下留白、水平置中 */
 }
 
+
+
+/* 【新增】每個專案詳細介紹區塊 */
+.detail-section {
+  margin-top: 40px; /* 區塊之間保留間距 */
+}
+
+/* 【新增】詳細介紹標題 */
+.detail-section h2 {
+  font-size: 24px; /* 標題大小 */
+  font-weight: 600; /* 半粗體 */
+  border-left: 4px solid #3b82f6; /* 左側藍色裝飾線 */
+  padding-left: 14px; /* 文字與裝飾線的距離 */
+  margin-bottom: 20px; /* 標題與內容的距離 */
+}
+
+/* 【新增】詳細介紹文字 */
+.detail-section p {
+  font-size: 16px; /* 正文字體大小 */
+  line-height: 1.8; /* 行距 */
+  color: #cbd5e1; /* 淺灰色 */
+}
+
+/* 【新增】功能與挑戰清單 */
+.detail-section ul {
+  padding-left: 24px; /* 保留清單縮排 */
+  margin: 0; /* 移除預設外距 */
+}
+
+/* 【新增】清單中的每一項 */
+.detail-section li {
+  color: #cbd5e1; /* 淺灰色文字 */
+  font-size: 16px; /* 正文字體大小 */
+  line-height: 1.8; /* 增加行距 */
+  margin-bottom: 10px; /* 清單項目間距 */
+}
+
+/* 【新增】清單圓點顏色 */
+.detail-section li::marker {
+  color: #60a5fa; /* 藍色圓點 */
+}
+
+/* 【新增】作品公開連結容器 */
+.detail-links {
+  display: flex; /* 使用 Flexbox */
+  flex-wrap: wrap; /* 手機空間不足時自動換行 */
+  gap: 12px; /* 按鈕間距 */
+  margin-top: 40px; /* 與上方內容保持距離 */
+}
+
+/* 【新增】作品公開連結按鈕 */
+.detail-links a {
+  display: inline-block; /* 讓連結支援內距 */
+  padding: 12px 20px; /* 按鈕內距 */
+  background-color: #2563eb; /* 藍色背景 */
+  color: #ffffff; /* 白色文字 */
+  border-radius: 8px; /* 圓角 */
+  text-decoration: none; /* 移除底線 */
+  font-size: 14px; /* 文字大小 */
+  transition: background-color 0.2s ease; /* Hover 過渡 */
+}
+
+/* 【新增】滑鼠移入效果 */
+.detail-links a:hover {
+  background-color: #1d4ed8; /* 背景變深 */
+}
+
+
+
+
+
 /* 【修改】返回作品列表按鈕 */
 .back-link {
   display: inline-block; /* 讓連結可以設定尺寸與間距 */
