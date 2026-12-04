@@ -1,0 +1,21 @@
+<main class="project-detail-page">
+    <div class = "detail-container">
+        @if (project; as currentProject) {
+            <h1>{{ currentProject.title }}</h1>
+            <p>{{ currentProject.description }}</p>
+            <div class = "project-tags">
+                @for(tech of currentProject.technologies ; track tech){
+                    <span class = "tech-badge">{{ tech }}</span>
+                }
+            </div>
+            @if(currentProject.image !== ''){
+                <img [src] = 'currentProject.image' [alt] = 'currentProject.title'>
+            }
+        } @else {
+            <h1>找不到此作品</h1>
+        }
+        <a [routerLink]="['/projects']" class = "back-link">返回作品列表</a>
+    </div>
+    
+</main>
+

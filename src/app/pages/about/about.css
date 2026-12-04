@@ -1,0 +1,247 @@
+
+/* ================================
+   【新增】About 頁面整體設定
+================================ */
+.about-page {
+  min-height: 100vh; /* 頁面至少占滿整個視窗高度 */
+  background-color: #0f172a; /* 延續首頁的深藍黑背景 */
+  color: #ffffff; /* 預設文字顏色為白色 */
+  padding: 60px 24px 80px; /* 上方、左右、下方留白 */
+}
+
+/* 【新增】About 內容主要容器 */
+.about-container {
+  max-width: 1000px; /* 限制頁面內容最大寬度 */
+  margin: 0 auto; /* 讓整個容器水平置中 */
+}
+
+/* ================================
+   【新增】頁面標題區域
+================================ */
+.about-header {
+  margin-bottom: 40px; /* 與個人介紹區塊保持距離 */
+}
+
+/* 【新增】關於我主標題 */
+.about-header h1 {
+  font-size: 36px; /* 主標題字體大小 */
+  font-weight: 700; /* 粗體文字 */
+  margin: 0 0 16px; /* 移除上方外距並保留下方間距 */
+}
+
+/* 【新增】主標題下方的描述 */
+.about-header p {
+  color: #94a3b8; /* 淺灰藍色 */
+  font-size: 16px; /* 文字大小 */
+  line-height: 1.8; /* 增加行距 */
+  margin: 0; /* 移除段落預設外距 */
+}
+
+/* ================================
+   【新增】共用內容區塊
+================================ */
+.about-section {
+  margin-bottom: 64px; /* 每個區塊之間保留距離 */
+}
+
+/* 【新增】區塊標題 */
+.about-section h2 {
+  font-size: 26px; /* 區塊標題大小 */
+  font-weight: 700; /* 粗體 */
+  margin: 0 0 24px; /* 設定標題與內容間距 */
+  padding-left: 14px; /* 讓文字與左側裝飾線保持距離 */
+  border-left: 4px solid #3b82f6; /* 加入藍色裝飾線 */
+}
+
+/* 【新增】個人介紹的段落文字 */
+.about-section > p {
+  color: #cbd5e1; /* 淺灰藍色文字 */
+  font-size: 16px; /* 正文字體大小 */
+  line-height: 1.9; /* 提升閱讀舒適度 */
+  margin: 0 0 16px; /* 每段文字下方保留空間 */
+  max-width: 850px; /* 限制單行長度，避免文字太長 */
+}
+
+/* ================================
+   【新增】技能卡片區域
+================================ */
+.skills-list {
+  display: grid; /* 使用 CSS Grid */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 桌面版兩欄 */
+  gap: 20px; /* 技能卡片間距 */
+}
+
+/* 【新增】單張技能卡片 */
+.skill-group {
+  background-color: #1e293b; /* 與作品卡片一致的深藍色 */
+  border: 1px solid #334155; /* 加入細邊框 */
+  border-radius: 12px; /* 卡片圓角 */
+  padding: 24px; /* 卡片內距 */
+  transition: transform 0.2s ease, border-color 0.2s ease; /* Hover 動畫 */
+}
+
+/* 【新增】滑鼠移入技能卡片 */
+.skill-group:hover {
+  transform: translateY(-4px); /* 卡片微微向上浮起 */
+  border-color: #3b82f6; /* 邊框改為藍色 */
+}
+
+/* 【新增】技能分類名稱 */
+.skill-group h3 {
+  font-size: 18px; /* 分類標題大小 */
+  font-weight: 600; /* 半粗體 */
+  color: #ffffff; /* 白色 */
+  margin: 0 0 14px; /* 與技能內容保持距離 */
+}
+
+/* 【新增】技能項目 */
+.skill-group p {
+  color: #93c5fd; /* 淡藍色技術文字 */
+  font-size: 14px; /* 技術文字大小 */
+  line-height: 1.8; /* 增加行距 */
+  margin: 0; /* 移除段落預設外距 */
+}
+
+/* ================================
+   【新增】實務經歷時間軸
+================================ */
+.experience-list {
+  display: flex; /* 使用 Flexbox */
+  flex-direction: column; /* 經歷由上往下排列 */
+  gap: 20px; /* 每筆經歷的間距 */
+}
+
+/* 【新增】單筆工作經歷 */
+.experience-card {
+  background-color: #1e293b; /* 卡片背景 */
+  border-left: 4px solid #3b82f6; /* 左側藍色時間軸裝飾 */
+  border-radius: 10px; /* 圓角 */
+  padding: 24px 28px; /* 卡片內距 */
+}
+
+/* 【新增】工作職稱 */
+.experience-card h3 {
+  color: #ffffff; /* 白色標題 */
+  font-size: 20px; /* 職稱字體大小 */
+  font-weight: 600; /* 半粗體 */
+  margin: 0 0 10px; /* 下方間距 */
+}
+
+/* 【新增】工作時間 */
+.experience-date {
+  display: block; /* 讓日期獨占一行 */
+  color: #93c5fd; /* 淡藍色日期 */
+  font-size: 14px; /* 日期文字大小 */
+  margin-bottom: 16px; /* 與說明文字保持距離 */
+}
+
+/* 【新增】工作內容描述 */
+.experience-card p {
+  color: #cbd5e1; /* 柔和淺灰色 */
+  font-size: 15px; /* 正文字體大小 */
+  line-height: 1.9; /* 行距 */
+  margin: 0; /* 移除預設外距 */
+}
+
+/* ================================
+   【新增】榮譽與證照清單
+================================ */
+.honor-list,
+.certificate-list {
+  list-style: none; /* 移除預設圓點 */
+  padding: 0; /* 移除清單預設內距 */
+  margin: 0; /* 移除清單預設外距 */
+  display: flex; /* 使用 Flexbox */
+  flex-direction: column; /* 垂直排列 */
+  gap: 12px; /* 清單項目間距 */
+}
+
+/* 【新增】榮譽與證照項目 */
+.honor-list li,
+.certificate-list li {
+  background-color: #1e293b; /* 深藍色背景 */
+  border: 1px solid #334155; /* 淡色邊框 */
+  border-radius: 8px; /* 圓角 */
+  padding: 16px 20px; /* 內距 */
+  color: #cbd5e1; /* 文字顏色 */
+  font-size: 15px; /* 文字大小 */
+  line-height: 1.7; /* 行距 */
+}
+
+/* 【新增】滑鼠移入清單項目 */
+.honor-list li:hover,
+.certificate-list li:hover {
+  border-color: #3b82f6; /* 邊框變藍 */
+}
+
+/* ================================
+   【新增】平板版 RWD
+================================ */
+@media (max-width: 900px) {
+  .about-page {
+    padding: 48px 24px 64px; /* 調整平板留白 */
+  }
+
+  .skills-list {
+    gap: 16px; /* 縮小技能卡片間距 */
+  }
+
+  .skill-group {
+    padding: 20px; /* 減少卡片內距 */
+  }
+}
+
+/* ================================
+   【新增】手機版 RWD
+================================ */
+@media (max-width: 768px) {
+  .about-page {
+    padding: 40px 16px 60px; /* 縮小手機版留白 */
+  }
+
+  .about-header {
+    margin-bottom: 40px; /* 縮小標題區塊間距 */
+  }
+
+  .about-header h1 {
+    font-size: 28px; /* 手機版主標題縮小 */
+  }
+
+  .about-header p {
+    font-size: 14px; /* 手機版描述縮小 */
+  }
+
+  .about-section {
+    margin-bottom: 44px; /* 縮小區塊距離 */
+  }
+
+  .about-section h2 {
+    font-size: 22px; /* 手機版區塊標題 */
+  }
+
+  .about-section > p {
+    font-size: 15px; /* 手機版正文 */
+  }
+
+  .skills-list {
+    grid-template-columns: 1fr; /* 手機版每列一張技能卡片 */
+  }
+
+  .skill-group {
+    padding: 20px; /* 手機卡片內距 */
+  }
+
+  .experience-card {
+    padding: 20px; /* 縮小工作經歷卡片內距 */
+  }
+
+  .experience-card h3 {
+    font-size: 18px; /* 縮小工作職稱字體 */
+  }
+
+  .honor-list li,
+  .certificate-list li {
+    font-size: 14px; /* 縮小清單文字 */
+    padding: 14px 16px; /* 調整清單內距 */
+  }
+}

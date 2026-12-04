@@ -1,0 +1,70 @@
+.project-detail-page {
+  min-height: 100vh; /* 至少占滿整個畫面高度 */
+  background-color: #0f172a; /* 與首頁一致的深色背景 */
+  color: #ffffff; /* 預設白色文字 */
+  padding: 60px 24px; /* 上下左右保留空間 */
+}
+
+.detail-container {
+  max-width: 1000px; /* 限制內容最大寬度 */
+  margin: 0 auto; /* 【修改】讓整個容器水平置中 */
+}
+
+/* 【新增】作品介紹文字 */
+.detail-container > p {
+  color: #cbd5e1; /* 使用柔和的淺灰藍色 */
+  font-size: 16px; /* 正文大小 */
+  line-height: 1.8; /* 提升閱讀舒適度 */
+  max-width: 800px; /* 避免單行文字太長 */
+}
+
+.detail-container h1 {
+  font-size: 36px; /* 【修改】設定標題字體大小 */
+  margin: 0 0 20px; /* 設定下方間距 */
+}
+
+.project-tags {
+  display: flex; /* 使用 Flexbox 排列 */
+  flex-wrap: wrap; /* 空間不足時自動換行 */
+  justify-content: flex-start;
+  gap: 8px; /* 標籤之間保留間距 */
+  margin-top: 16px; /* 與上方介紹保持距離 */
+  margin-bottom: 20px;
+}
+
+
+.tech-badge {
+  display: inline-block; /* 保持標籤行內區塊特性 */
+  background-color: #334155; /* 改用低調的深藍灰色 */
+  color: #93c5fd; /* 使用淡藍色文字 */
+  padding: 6px 10px; /* 設定標籤內距 */
+  border-radius: 6px; /* 設定圓角 */
+  font-size: 12px; /* 設定文字大小 */
+} 
+
+/* 【修改】詳情頁作品圖片 */
+.detail-container img {
+  display: block; /* 避免圖片下方多餘空隙 */
+  width: 100%; /* 圖片最大使用容器寬度 */
+  height: auto; /* 【修改】依照原始比例決定高度 */
+  max-height: 600px; /* 避免圖片過高 */
+  object-fit: contain; /* 保留完整圖片 */
+  border-radius: 12px; /* 圓角 */
+  margin: 32px auto; /* 上下留白、水平置中 */
+}
+
+/* 【修改】返回作品列表按鈕 */
+.back-link {
+  display: inline-block; /* 讓連結可以設定尺寸與間距 */
+  padding: 10px 20px; /* 按鈕內距 */
+  margin-top: 24px; /* 【修改】與上方內容保持距離 */
+  background-color: #334155; /* 深藍灰背景 */
+  color: #93c5fd; /* 淡藍色文字 */
+  border-radius: 6px; /* 圓角 */
+  text-decoration: none; /* 移除底線 */
+}
+
+/* 【新增】滑鼠移入效果 */
+.back-link:hover {
+  background-color: #475569; /* 背景稍微變亮 */
+}

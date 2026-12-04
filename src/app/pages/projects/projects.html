@@ -1,0 +1,27 @@
+<main class="projects-page">
+
+  <header class="projects-header">
+    <h1>我的作品集</h1>
+    <p>從網站開發到應用程式，展示我的實作成果。</p>
+  </header>
+  
+    <section aria-labelledby="all-projects-title">
+        <div class = "projects-grid">
+            @for(project of projectService.projects(); track project.id) {
+                <div class = "project-card">
+                    @if(project.image){
+                        <img [src]="project.image" [alt]="project.title">
+                    }
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    <div class="project-tags">
+                        @for(tech of project.technologies; track tech) {
+                            <span class = "tech-badge">{{ tech }}</span>
+                        }
+                    </div>
+                    <a [routerLink]="['/projects', project.id]" class="btn project-link">查看詳情</a>
+                </div>
+            }
+        </div>
+    </section>
+</main>

@@ -1,0 +1,12 @@
+/* 【新增】整個網站使用垂直 Flexbox */
+.app-layout {
+  display: flex; /* 啟用 Flexbox */
+  flex-direction: column; /* Navbar、內容、Footer 垂直排列 */
+  min-height: 100vh; /* 至少占滿視窗高度 */
+}
+
+/* 【新增】主要內容自動填滿剩餘空間 */
+.app-main {
+  flex: 1; /* 把 Footer 推到頁面底部 */
+  min-width: 0; /* 避免內容超出寬度 */
+}

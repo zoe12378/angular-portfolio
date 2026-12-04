@@ -1,0 +1,60 @@
+/* 【新增】404 頁面主要容器 */
+.not-found-page {
+  min-height: calc(100vh - 300px); /* 保留 Navbar 與 Footer 的大致高度 */
+  background-color: #0f172a; /* 與網站背景一致 */
+  color: #ffffff; /* 白色文字 */
+  display: flex; /* 使用 Flexbox */
+  justify-content: center; /* 水平置中 */
+  align-items: center; /* 垂直置中 */
+  padding: 60px 24px; /* 保留內距 */
+  text-align: center; /* 文字置中 */
+  box-sizing: border-box; /* 高度包含 padding */
+}
+
+/* 【新增】404 錯誤代碼 */
+.not-found-content h1 {
+  font-size: 96px; /* 放大 404 數字 */
+  color: #60a5fa; /* 藍色強調 */
+  margin: 0 0 12px; /* 下方間距 */
+}
+
+/* 【新增】錯誤標題 */
+.not-found-content h2 {
+  font-size: 28px; /* 標題大小 */
+  margin: 0 0 16px; /* 下方間距 */
+}
+
+/* 【新增】錯誤說明 */
+.not-found-content p {
+  color: #94a3b8; /* 淡灰色 */
+  font-size: 16px; /* 正文字體 */
+  line-height: 1.8; /* 增加行距 */
+  margin: 0 0 28px; /* 與按鈕保持間距 */
+}
+
+/* 【新增】返回首頁按鈕 */
+.back-home {
+  display: inline-block; /* 可以設定內距 */
+  background-color: #3b82f6; /* 藍色背景 */
+  color: #ffffff; /* 白色文字 */
+  text-decoration: none; /* 移除底線 */
+  border-radius: 8px; /* 圓角 */
+  padding: 12px 24px; /* 按鈕內距 */
+  transition: background-color 0.2s ease; /* 動畫 */
+}
+
+/* 【新增】返回首頁 Hover */
+.back-home:hover {
+  background-color: #2563eb; /* 滑鼠移入時加深 */
+}
+
+/* 【新增】手機版調整 */
+@media (max-width: 768px) {
+  .not-found-content h1 {
+    font-size: 72px; /* 手機版縮小 404 */
+  }
+
+  .not-found-content h2 {
+    font-size: 24px; /* 手機版標題 */
+  }
+}

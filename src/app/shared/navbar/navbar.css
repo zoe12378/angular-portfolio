@@ -1,0 +1,63 @@
+/* 【修改】Navbar 主容器 */
+.navbar {
+  display: flex; /* 使用 Flexbox 水平排列 */
+  justify-content: space-between; /* Logo 靠左、選單靠右 */
+  align-items: center; /* 兩組元素垂直置中 */
+  min-height: 70px; /* 設定導覽列最小高度 */
+  padding: 0 40px; /* 桌面版左右留白 */
+  background-color: #1e293b; /* 深藍色背景 */
+  border-bottom: 1px solid #334155; /* 增加底部分隔線 */
+}
+
+/* 【修改】Logo 區塊 */
+.navbar-brand {
+  display: flex; /* 使用 Flexbox */
+  align-items: center; /* Logo 垂直置中 */
+}
+
+/* 【新增】Logo 文字 */
+.navbar-brand a {
+  color: #ffffff; /* 白色文字 */
+  font-size: 22px; /* 加大 Logo */
+  font-weight: 700; /* 粗體 */
+  letter-spacing: 1px; /* 增加字距 */
+}
+
+/* 【修改】導覽選單 */
+.navbar-links {
+  display: flex; /* 導覽連結水平排列 */
+  align-items: center; /* 連結垂直置中 */
+  gap: 24px; /* 連結間距 */
+}
+
+/* 【修改】所有導覽連結 */
+.navbar a {
+  color: #ffffff; /* 白色文字 */
+  text-decoration: none; /* 移除底線 */
+  transition: color 0.2s ease; /* 顏色切換動畫 */
+}
+
+/* 【新增】滑鼠移入效果 */
+.navbar a:hover {
+  color: #60a5fa; /* 變成藍色 */
+}
+
+/* 【新增】手機版 */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px; /* 縮小左右留白 */
+    gap: 12px; /* Logo 與選單保留距離 */
+  }
+
+  .navbar-brand a {
+    font-size: 18px; /* 縮小 Logo */
+  }
+
+  .navbar-links {
+    gap: 12px; /* 縮小選單間距 */
+  }
+
+  .navbar-links a {
+    font-size: 13px; /* 手機版縮小文字 */
+  }
+}

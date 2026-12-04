@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+/* 【新增】整個網站統一盒模型 */
+* {
+  box-sizing: border-box; /* 寬高包含 padding 與 border */
+}
+
+/* 【新增】移除瀏覽器預設外距 */
+html,
+body {
+  margin: 0; /* 消除網頁四周白邊 */
+  min-height: 100%; /* 保持頁面基本高度 */
+}
+
+/* 【新增】網站全域字體 */
+body {
+  font-family: Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif; /* 優先使用無襯線字體 */
+  background-color: #0f172a; /* 統一深色背景 */
+  color: #ffffff; /* 預設白色文字 */
+}
+
+/* 【新增】連結基本設定 */
+a {
+  text-decoration: none; /* 移除預設底線 */
+}
+
+/* 【新增】圖片避免超出容器 */
+img {
+  max-width: 100%; /* 限制圖片最大寬度 */
+  display: block; /* 避免圖片下方多餘空隙 */
+}

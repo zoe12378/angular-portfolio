@@ -1,0 +1,306 @@
+.home{
+  background-color: #0f172a; /* 深藍黑色背景 */
+  min-height: 100vh; /* 至少占滿整個瀏覽器高度 */
+  color: #ffffff; /* 預設文字使用白色 */
+}
+.hero {
+  display: grid; /* 使用 Grid 排版 */
+  grid-template-columns: 1.1fr 0.9fr; /* 左 55%、右 45% */
+  align-items: center; /* 兩邊垂直置中 */
+  gap: 40px; /* 左右間隔 40px */
+  max-width: 1100px; /* 限制內容寬度 */
+  margin: 0 auto; /* 整個區塊置中 */
+  padding: 60px 24px; /* 上下左右留白 */
+}
+.hero-visual {
+  background-color: #1e293b; /* 卡片深藍色 */
+  padding: 30px; /* 內部留白 */
+  border-radius: 12px; /* 圓角 */
+}
+/* 【新增】程式碼卡片檔案名稱 */
+.code-filename {
+  color: #60a5fa; /* 使用藍色強調檔案名稱 */
+  font-size: 14px; /* 設定文字大小 */
+  margin-bottom: 20px; /* 與下方程式碼保持距離 */
+}
+
+/* 【新增】程式碼內容 */
+.code-content {
+  color: #cbd5e1; /* 淺灰色文字 */
+  font-size: 14px; /* 設定程式碼字體大小 */
+  line-height: 1.8; /* 增加行距 */
+  font-family: Consolas, monospace; /* 使用等寬字體 */
+  white-space: pre-wrap; /* 保留換行，必要時自動折行 */
+  overflow-wrap: anywhere; /* 避免長字串超出卡片 */
+}
+.hero-title{
+    font-size: 48px;
+    font-weight: bold;
+}
+.hero-subtitle {
+  color: #60a5fa; /* 使用藍色強調求職方向 */
+  font-size: 16px; /* 設定字體大小 */
+  font-weight: 600; /* 使用半粗體 */
+  letter-spacing: 1px; /* 增加字元間距 */
+}
+.hero-description{
+    color: #cecece;
+    line-height: 1.5;
+}
+.hero-actions {
+  display: flex; /* 使用 Flexbox 水平排列 */
+  gap: 16px; /* 兩個按鈕之間的距離 */
+  margin-top: 28px; /* 與自我介紹保持距離 */
+}
+
+/* 【新增】所有 Hero 按鈕的共用樣式 */
+.btn {
+  display: inline-flex; /* 使用 Flexbox */
+  align-items: center; /* 文字垂直置中 */
+  justify-content: center; /* 文字水平置中 */
+  padding: 12px 24px; /* 按鈕內距 */
+  border: 1px solid transparent; /* 預留相同的邊框寬度 */
+  border-radius: 8px; /* 統一圓角 */
+  font-size: 15px; /* 文字大小 */
+  font-weight: 500; /* 文字粗細 */
+  text-decoration: none; /* 移除底線 */
+  cursor: pointer; /* 滑鼠移入顯示手型 */
+  transition: all 0.2s ease; /* 增加過渡動畫 */
+}
+
+.btn-primary {
+  background-color: #3b82f6; /* 藍色背景 */
+  color: #ffffff; /* 白色文字 */
+}
+
+/* 【新增】主要按鈕 Hover */
+.btn-primary:hover {
+  background-color: #2563eb; /* 深藍色 */
+  color: #ffffff; /* 保持白色 */
+}
+
+/* 【修改】次要按鈕：GitHub */
+.btn-outline {
+  background-color: transparent; /* 透明背景 */
+  border-color: #64748b; /* 灰藍色邊框 */
+  color: #ffffff; /* 白色文字 */
+}
+
+/* 【新增】GitHub Hover */
+.btn-outline:hover {
+  background-color: #1e293b; /* 深藍灰背景 */
+  border-color: #60a5fa; /* 藍色邊框 */
+  color: #60a5fa; /* 藍色文字 */
+}
+
+/* 【修改】精選作品的查看詳情連結 */
+.project-link {
+  display: inline-block; /* 讓連結可以設定 padding */
+  padding: 10px 20px; /* 內距 */
+  margin-top: 20px; /* 與上方內容保持間距 */
+  background-color: #334155; /* 深藍灰背景 */
+  color: #93c5fd; /* 淡藍色文字 */
+  border-radius: 6px; /* 圓角 */
+  text-decoration: none; /* 移除底線 */
+  transition: all 0.2s ease; /* Hover 過渡效果 */
+}
+
+/* 【修改】精選作品連結 Hover */
+.project-link:hover {
+  background-color: #475569; /* 背景變亮 */
+  color: #ffffff; /* 白色文字 */
+}
+
+
+/* 【修改】右側程式碼卡片 */
+.hero-visual {
+  background-color: #1e293b; /* 深藍灰背景 */
+  border: 1px solid #334155; /* 細邊框 */
+  border-radius: 14px; /* 卡片圓角 */
+  overflow: hidden; /* 避免內容超出圓角 */
+  min-width: 0; /* 避免 Grid 子元素撐破欄位 */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); /* 柔和陰影 */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* 平滑過渡 */
+}
+
+/* 【新增】程式編輯器上方工具列 */
+.code-header {
+  display: flex; /* 水平排列圓點及檔案名稱 */
+  align-items: center; /* 垂直置中 */
+  justify-content: space-between; /* 左右分開 */
+  padding: 14px 20px; /* 工具列內距 */
+  border-bottom: 1px solid #334155; /* 底部分隔線 */
+  background-color: #243047; /* 工具列背景 */
+}
+
+/* 【新增】滑鼠移入效果 */
+.hero-visual:hover {
+  transform: translateY(-5px); /* 卡片向上移動 5px */
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); /* 陰影稍微加深 */
+}
+
+/* 【新增】三個視窗控制圓點 */
+.code-dots {
+  display: flex; /* 圓點水平排列 */
+  gap: 7px; /* 圓點之間的距離 */
+}
+
+/* 【新增】圓點共同樣式 */
+.dot {
+  width: 10px; /* 圓點寬度 */
+  height: 10px; /* 圓點高度 */
+  border-radius: 50%; /* 製作圓形 */
+}
+
+/* 【新增】紅色圓點 */
+.dot.red {
+  background-color: #fb7185;
+}
+
+/* 【新增】黃色圓點 */
+.dot.yellow {
+  background-color: #fbbf24;
+}
+
+/* 【新增】綠色圓點 */
+.dot.green {
+  background-color: #4ade80;
+}
+
+/* 【修改】檔案名稱 */
+.code-filename {
+  color: #94a3b8; /* 淺灰藍文字 */
+  font-size: 13px; /* 字體大小 */
+  font-family: Consolas, monospace; /* 等寬字體 */
+}
+
+/* 【修改】程式碼內容 */
+.code-content {
+  margin: 0; /* 移除 pre 預設外距 */
+  padding: 28px 20px; /* 內部留白 */
+  color: #cbd5e1; /* 預設程式碼文字顏色 */
+  font-size: 14px; /* 字體大小 */
+  line-height: 1.9; /* 行距 */
+  font-family: Consolas, monospace; /* 等寬字體 */
+  white-space: pre-wrap; /* 保留換行並允許折行 */
+  overflow-wrap: anywhere; /* 避免長文字溢出 */
+}
+
+/* 【新增】TypeScript 關鍵字 */
+.code-keyword {
+  color: #c084fc; /* 紫色 */
+}
+
+/* 【新增】變數名稱 */
+.code-variable {
+  color: #93c5fd; /* 淺藍色 */
+}
+
+/* 【新增】物件屬性 */
+.code-property {
+  color: #7dd3fc; /* 青藍色 */
+}
+
+/* 【新增】字串內容 */
+.code-string {
+  color: #86efac; /* 綠色 */
+}
+
+
+
+
+.skills {
+  max-width: 1100px;
+  margin: 50px auto 0;
+  padding: 0 24px;
+}
+.skills-grid {
+  display: grid; /* 使用 Grid 排版 */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 每列三張卡片 */
+  gap: 20px; /* 卡片之間保留間距 */
+}
+.skills-grid .skill-card{
+    background-color: #1e293b; /* 深藍色卡片背景 */
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+
+.featured-projects {
+  max-width: 1100px;
+  margin: 50px auto 0;
+  padding: 0 24px 80px;
+}
+
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.project-card{
+    background-color: #1e293b; /* 深藍色卡片背景 */
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* 【修改】作品集圖片樣式 */
+.project-card img {
+  width: 100%; /* 圖片寬度填滿卡片 */
+  height: 220px; /* 統一圖片顯示高度 */
+  object-fit: contain; /* 【修改】完整顯示圖片，不裁切 */
+  background-color: #0f172a; /* 【新增】圖片周圍的留白背景 */
+  border-radius: 8px; /* 保留圓角 */
+  margin-bottom: 16px; /* 與作品名稱保持距離 */
+}
+
+.project-tags {
+  display: flex; /* 使用 Flexbox 排列 */
+  flex-wrap: wrap; /* 空間不足時自動換行 */
+  justify-content: center; /* 標籤水平置中 */
+  gap: 8px; /* 標籤之間保留間距 */
+  margin-top: 16px; /* 與上方介紹保持距離 */
+}
+
+
+.tech-badge {
+  display: inline-block; /* 保持標籤行內區塊特性 */
+  background-color: #334155; /* 改用低調的深藍灰色 */
+  color: #93c5fd; /* 使用淡藍色文字 */
+  padding: 6px 10px; /* 設定標籤內距 */
+  border-radius: 6px; /* 設定圓角 */
+  font-size: 12px; /* 設定文字大小 */
+}
+
+/* 平板版 RWD */
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 每列兩張 */
+  }
+}
+
+/* 手機版 RWD */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr; /* 由兩欄改成一欄 */
+  }
+  .hero-title {
+    font-size: 32px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-actions .btn {
+    text-align: center;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr); /* 每列顯示一張作品卡片 */
+  }
+}

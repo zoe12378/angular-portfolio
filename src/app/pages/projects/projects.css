@@ -1,0 +1,105 @@
+.projects-page {
+  min-height: 100vh; /* 至少占滿一個畫面高度 */
+  background-color: #0f172a; /* 深藍黑背景 */
+  color: #ffffff; /* 白色文字 */
+  padding: 60px 24px; /* 上下及左右留白 */
+}
+
+/* 【修改】標題區塊與作品列表統一寬度 */
+.projects-header {
+  max-width: 1100px; /* 與作品 Grid 寬度一致 */
+  margin: 0 auto 40px; /* 水平置中並保留下方間距 */
+}
+
+/* 【新增】頁面主標題 */
+.projects-header h1 {
+  font-size: 36px; /* 主標題大小 */
+  font-weight: 700; /* 粗體 */
+  margin: 20px 0 12px; /* 移除預設上邊距 */
+}
+
+/* 【新增】頁面介紹文字 */
+.projects-header p {
+  font-size: 16px; /* 介紹文字大小 */
+  font-weight: 400; /* 一般字重 */
+  color: #94a3b8; /* 淡灰藍色 */
+  line-height: 1.7; /* 增加行距 */
+  margin: 0; /* 移除預設外距 */
+}
+
+.projects-grid {
+  display: grid; /* 使用 CSS Grid */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 桌面版三欄 */
+  gap: 24px; /* 卡片間距 */
+  max-width: 1100px; /* 限制最大寬度 */
+  margin: 0 auto; /* 水平置中 */
+}
+
+.project-card {
+  display: flex; /* 【新增】使用 Flexbox */
+  flex-direction: column; /* 【新增】內容垂直排列 */
+  align-items: center; /* 【新增】內容水平置中 */
+  background-color: #1e293b; /* 深藍色背景 */
+  padding: 20px; /* 內部留白 */
+  border-radius: 10px; /* 圓角 */
+  text-align: center; /* 文字置中 */
+}
+
+.project-card img {
+  width: 100%; /* 圖片寬度填滿卡片 */
+  height: 220px; /* 統一圖片顯示高度 */
+  object-fit: contain; /* 【修改】完整顯示圖片，不裁切 */
+  background-color: #0f172a; /* 【新增】圖片周圍的留白背景 */
+  border-radius: 8px; /* 保留圓角 */
+  margin-bottom: 16px; /* 與作品名稱保持距離 */
+}
+
+.project-tags {
+  display: flex; /* 使用 Flexbox 排列 */
+  flex-wrap: wrap; /* 空間不足時自動換行 */
+  justify-content: center; /* 標籤水平置中 */
+  gap: 8px; /* 標籤之間保留間距 */
+  margin-top: 16px; /* 與上方介紹保持距離 */
+  margin-bottom: 20px;
+}
+
+.tech-badge {
+  display: inline-block; /* 保持標籤行內區塊特性 */
+  background-color: #334155; /* 改用低調的深藍灰色 */
+  color: #93c5fd; /* 使用淡藍色文字 */
+  padding: 6px 10px; /* 設定標籤內距 */
+  border-radius: 6px; /* 設定圓角 */
+  font-size: 12px; /* 設定文字大小 */
+} 
+
+.project-link {
+  display: inline-block; /* 允許設定內距 */
+  padding: 10px 20px; /* 按鈕內距 */
+  margin-top: auto; /* 【新增】把按鈕推向卡片底部 */
+  background-color: #334155; /* 深灰藍背景 */
+  color: #93c5fd; /* 淺藍文字 */
+  border-radius: 6px; /* 圓角 */
+  text-decoration: none; /* 移除底線 */
+}
+
+/* 【新增】平板版：每列兩張卡片 */
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 兩欄 */
+  }
+}
+
+/* 【新增】手機版：每列一張卡片 */
+@media (max-width: 768px) {
+  .projects-page {
+    padding: 40px 16px; /* 縮小頁面留白 */
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr; /* 一欄 */
+  }
+
+  .projects-header h1 {
+    font-size: 28px; /* 手機版標題縮小 */
+  }
+}
