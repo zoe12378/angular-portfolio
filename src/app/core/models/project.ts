@@ -14,4 +14,5 @@ export interface Project {
   challenges: string[]; // 開發挑戰與解決方式
   githubUrl?: string; // GitHub 連結（選填）
   demoUrl?: string; // Demo 連結（選填）
+  websiteUrl?: string;
 }

@@ -46,7 +46,7 @@ export class ProjectService {
         '資料持久化：一般前端狀態在頁面重新整理後會消失，因此使用 localStorage 儲存任務資料，並於初始化時讀取，讓使用者重新開啟頁面後仍可保留原有任務。', // localStorage
       ],
 
-      githubUrl: 'https://github.com/zoe12378/angular-todo', // GitHub 原始碼
+      githubUrl: 'https://github.com/zoe12378/Angular-TODO-Workspace', // GitHub 原始碼
     },
 
     {
@@ -69,6 +69,8 @@ export class ProjectService {
         'GA4、GTM 與網站流量追蹤設定', // 流量分析
         '網站 Sitemap 與搜尋引擎收錄設定', // GSC
       ],
+
+      websiteUrl: 'https://akun.com.tw/',
 
       // 【修改】強調網站建置與維護能力
       responsibilities: [
@@ -108,6 +110,8 @@ export class ProjectService {
         'WooCommerce 商店設定', // 電商管理
         '綠界金流測試環境整合', // 金流測試
       ],
+
+      websiteUrl: 'https://liubai-shop.ddns.net/',
 
       // 【修改】區分網站建置與測試工作
       responsibilities: [

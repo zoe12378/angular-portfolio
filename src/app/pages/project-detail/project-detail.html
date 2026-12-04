@@ -1,83 +1,164 @@
+
+<!-- 【保留】作品詳情頁主要容器 -->
 <main class="project-detail-page">
-    <div class = "detail-container">
+
+    <!-- 【保留】內容排版容器 -->
+    <div class="detail-container">
+
+        <!-- 【保留】確認是否找到對應作品 -->
         @if (project; as currentProject) {
+
+            <!-- 【保留】作品名稱 -->
             <h1>{{ currentProject.title }}</h1>
+
+            <!-- 【保留】作品簡介 -->
             <p>{{ currentProject.description }}</p>
-            <div class = "project-tags">
-                @for(tech of currentProject.technologies ; track tech){
-                    <span class = "tech-badge">{{ tech }}</span>
+
+            <!-- 【保留】技術標籤容器 -->
+            <div class="project-tags">
+
+                <!-- 【保留】逐一顯示作品使用的技術 -->
+                @for (tech of currentProject.technologies; track tech) {
+
+                    <!-- 【保留】單一技術標籤 -->
+                    <span class="tech-badge">{{ tech }}</span>
+
                 }
             </div>
-            <!-- 【修改】有圖片路徑才顯示圖片 -->
+
+            <!-- 【保留】有圖片才顯示 -->
             @if (currentProject.image) {
-            <img [src]="currentProject.image" [alt]="currentProject.title">
+
+                <!-- 【保留】作品圖片 -->
+                <img [src]="currentProject.image" [alt]="currentProject.title">
+
             }
-            <!-- 【新增】專案背景 -->
+
+            <!-- 【保留】專案背景 -->
             <section class="detail-section">
-            <h2>專案背景</h2>
-            <p>{{ currentProject.background }}</p>
+
+                <!-- 【保留】區塊標題 -->
+                <h2>專案背景</h2>
+
+                <!-- 【保留】顯示背景內容 -->
+                <p>{{ currentProject.background }}</p>
+
             </section>
 
-            <!-- 【新增】主要功能 -->
+            <!-- 【保留】主要功能 -->
             <section class="detail-section">
-            <h2>主要功能</h2>
-            <ul>
-                @for (feature of currentProject.features; track feature) {
-                <li>{{ feature }}</li>
-                }
-            </ul>
+
+                <!-- 【保留】區塊標題 -->
+                <h2>主要功能</h2>
+
+                <!-- 【保留】功能清單 -->
+                <ul>
+
+                    <!-- 【保留】逐一顯示功能 -->
+                    @for (feature of currentProject.features; track feature) {
+
+                        <!-- 【保留】單一功能 -->
+                        <li>{{ feature }}</li>
+
+                    }
+                </ul>
             </section>
 
-            <!-- 【新增】個人負責項目 -->
+            <!-- 【保留】個人負責項目 -->
             <section class="detail-section">
-            <h2>個人負責項目</h2>
-            <ul>
-                @for (responsibility of currentProject.responsibilities; track responsibility) {
-                <li>{{ responsibility }}</li>
-                }
-            </ul>
+
+                <!-- 【保留】區塊標題 -->
+                <h2>個人負責項目</h2>
+
+                <!-- 【保留】負責項目清單 -->
+                <ul>
+
+                    <!-- 【保留】逐一顯示個人負責項目 -->
+                    @for (responsibility of currentProject.responsibilities; track responsibility) {
+
+                        <!-- 【保留】單一負責項目 -->
+                        <li>{{ responsibility }}</li>
+
+                    }
+                </ul>
             </section>
 
-            <!-- 【新增】技術挑戰 -->
+            <!-- 【保留】技術挑戰 -->
             <section class="detail-section">
-            <h2>技術挑戰與解決方式</h2>
-            <ul>
-                @for (challenge of currentProject.challenges; track challenge) {
-                <li>{{ challenge }}</li>
-                }
-            </ul>
+
+                <!-- 【保留】區塊標題 -->
+                <h2>技術挑戰與解決方式</h2>
+
+                <!-- 【保留】技術挑戰清單 -->
+                <ul>
+
+                    <!-- 【保留】逐一顯示挑戰及解決方式 -->
+                    @for (challenge of currentProject.challenges; track challenge) {
+
+                        <!-- 【保留】單一挑戰 -->
+                        <li>{{ challenge }}</li>
+
+                    }
+                </ul>
             </section>
-            <!-- 【修改】至少有一個公開連結才顯示容器 -->
-            @if (currentProject.githubUrl || currentProject.demoUrl) {
-            <div class="detail-links">
 
-                <!-- 【保留】GitHub 連結 -->
-                @if (currentProject.githubUrl) {
-                <a
-                    [href]="currentProject.githubUrl"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    GitHub 原始碼
-                </a>
-                }
+            <!-- 【修改】將 websiteUrl 加入顯示條件 -->
+            @if (currentProject.githubUrl || currentProject.demoUrl || currentProject.websiteUrl) {
 
-                <!-- 【保留】Demo 連結 -->
-                @if (currentProject.demoUrl) {
-                <a
-                    [href]="currentProject.demoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    查看 Demo
-                </a>
-                }
+                <!-- 【保留】所有作品連結的共用容器 -->
+                <div class="detail-links">
 
-            </div>
+                    <!-- 【保留】有 GitHub 網址才顯示 -->
+                    @if (currentProject.githubUrl) {
+
+                        <!-- 【保留】GitHub 原始碼連結 -->
+                        <a
+                            [href]="currentProject.githubUrl"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            GitHub 原始碼
+                        </a>
+                    }
+
+                    <!-- 【新增】有正式網站網址才顯示 -->
+                    @if (currentProject.websiteUrl) {
+
+                        <!-- 【新增】使用 currentProject 取得網站網址 -->
+                        <a
+                            [href]="currentProject.websiteUrl"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            查看網站
+                        </a>
+                    }
+
+                    <!-- 【保留】有 Demo 網址才顯示 -->
+                    @if (currentProject.demoUrl) {
+
+                        <!-- 【保留】Demo 連結 -->
+                        <a
+                            [href]="currentProject.demoUrl"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            查看 Demo
+                        </a>
+                    }
+
+                </div>
             }
+
         } @else {
-            <h1>找不到此作品</h1>
-        }
-        <a [routerLink]="['/projects']" class = "back-link">返回作品列表</a>
-    </div>
-    
-</main>
 
+            <!-- 【保留】找不到作品時顯示提示 -->
+            <h1>找不到此作品</h1>
+
+        }
+
+        <!-- 【保留】返回作品列表 -->
+        <a [routerLink]="['/projects']" class="back-link">
+            返回作品列表
+        </a>
+
+    </div>
+
+</main>
