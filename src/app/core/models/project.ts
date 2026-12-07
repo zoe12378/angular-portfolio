@@ -15,4 +15,5 @@ export interface Project {
   githubUrl?: string; // GitHub 連結（選填）
   demoUrl?: string; // Demo 連結（選填）
   websiteUrl?: string;
+  videoUrl?: string; // YouTube 專案展示影片連結（選填）
 }

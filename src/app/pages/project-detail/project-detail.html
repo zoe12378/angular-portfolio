@@ -26,13 +26,92 @@
                 }
             </div>
 
-            <!-- 【保留】有圖片才顯示 -->
-            @if (currentProject.image) {
 
-                <!-- 【保留】作品圖片 -->
-                <img [src]="currentProject.image" [alt]="currentProject.title">
+            <!-- 【新增】只有記帳 App 顯示圖片輪播 -->
+            @if (currentProject.id === 4) {
+
+            <!-- 【新增】輪播外層容器 -->
+            <section class="finance-gallery" aria-label="記帳 App 功能展示">
+
+                <!-- 【新增】輪播標題 -->
+                <h2>系統畫面展示</h2>
+
+                <!-- 【新增】輪播主要區域 -->
+                <div class="gallery-content">
+
+                <!-- 【新增】上一張按鈕 -->
+                <button
+                    type="button"
+                    class="gallery-arrow"
+                    aria-label="上一張圖片"
+                    (click)="previousImage()">
+                    &#10094;
+                </button>
+
+                <!-- 【新增】目前圖片與說明 -->
+                <div class="gallery-slide">
+
+                    <!-- 【新增】顯示目前選取的圖片 -->
+                    <img
+                    class="gallery-image"
+                    [src]="financeGallery[currentImageIndex()].src"
+                    [alt]="financeGallery[currentImageIndex()].title">
+
+                    <!-- 【新增】目前圖片標題 -->
+                    <h3>{{ financeGallery[currentImageIndex()].title }}</h3>
+
+                    <!-- 【新增】目前圖片說明 -->
+                    <p>{{ financeGallery[currentImageIndex()].description }}</p>
+
+                </div>
+
+                <!-- 【新增】下一張按鈕 -->
+                <button
+                    type="button"
+                    class="gallery-arrow"
+                    aria-label="下一張圖片"
+                    (click)="nextImage()">
+                    &#10095;
+                </button>
+
+                </div>
+
+                <!-- 【新增】圖片頁碼 -->
+                <p class="gallery-count">
+                {{ currentImageIndex() + 1 }} / {{ financeGallery.length }}
+                </p>
+
+                <!-- 【新增】底部切換圓點 -->
+                <div class="gallery-dots">
+
+                <!-- 【新增】依照圖片數量產生圓點 -->
+                @for (image of financeGallery; track image.src; let i = $index) {
+
+                    <!-- 【新增】單一切換圓點 -->
+                    <button
+                    type="button"
+                    class="gallery-dot"
+                    [class.active]="currentImageIndex() === i"
+                    [attr.aria-label]="'查看第 ' + (i + 1) + ' 張圖片'"
+                    [attr.aria-pressed]="currentImageIndex() === i"
+                    (click)="goToImage(i)">
+                    </button>
+
+                }
+
+                </div>
+
+            </section>
+
+            } @else if (currentProject.image) {
+
+            <!-- 【保留】其他作品仍顯示原本的封面圖片 -->
+            <img
+                [src]="currentProject.image"
+                [alt]="currentProject.title">
 
             }
+
 
             <!-- 【保留】專案背景 -->
             <section class="detail-section">
@@ -103,7 +182,8 @@
             </section>
 
             <!-- 【修改】將 websiteUrl 加入顯示條件 -->
-            @if (currentProject.githubUrl || currentProject.demoUrl || currentProject.websiteUrl) {
+            <!-- 【修改】新增影片網址判斷 -->
+            @if (currentProject.githubUrl || currentProject.demoUrl || currentProject.websiteUrl || currentProject.videoUrl) {
 
                 <!-- 【保留】所有作品連結的共用容器 -->
                 <div class="detail-links">
@@ -142,6 +222,19 @@
                             rel="noopener noreferrer">
                             查看 Demo
                         </a>
+                    }
+
+                    <!-- 【新增】只有設定影片網址的作品才顯示按鈕 -->
+                    @if (currentProject.videoUrl) {
+
+                    <!-- 【新增】開啟 YouTube 展示影片 -->
+                    <a
+                        [href]="currentProject.videoUrl"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        觀看操作影片
+                    </a>
+
                     }
 
                 </div>

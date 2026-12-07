@@ -164,7 +164,7 @@ export class ProjectService {
       description: '結合 AI 理財建議、發票掃描與財務圖表的皇室宮廷風記帳 APP', // 簡介
       technologies: ['Flutter', 'Dart', 'Firebase', 'Python', 'AI'], // 使用技術
       image: '/images/finance-app.png', // 作品圖片
-      featured: true, // 首頁精選作品
+      featured: false, // 首頁精選作品
 
       // 【保留】專案背景
       background:
@@ -180,6 +180,9 @@ export class ProjectService {
         '理財目標管理', // 目標功能
         '主題角色與介面切換', // 宮廷風格互動
       ],
+
+      // 【新增】記帳 App 的 YouTube 展示影片
+      videoUrl: 'https://www.youtube.com/watch?v=jHJZdwqWGxE',
 
       // 【修改】強調個人實作與團隊整合工作
       responsibilities: [

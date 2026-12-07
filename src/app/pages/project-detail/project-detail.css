@@ -139,3 +139,136 @@
 .back-link:hover {
   background-color: #475569; /* 背景稍微變亮 */
 }
+
+
+
+
+/* 【新增】記帳 App 輪播主要區塊 */
+.finance-gallery {
+  margin: 40px 0; /* 設定上下間距 */
+  padding: 28px 20px; /* 設定內部留白 */
+  background-color: #1e293b; /* 使用深藍灰色背景 */
+  border-radius: 14px; /* 設定圓角 */
+  text-align: center; /* 文字置中 */
+}
+
+/* 【新增】輪播區塊標題 */
+.finance-gallery h2 {
+  margin: 0 0 24px; /* 設定下方間距 */
+  font-size: 24px; /* 設定字體大小 */
+  color: #ffffff; /* 使用白色 */
+}
+
+/* 【新增】輪播左右排列容器 */
+.gallery-content {
+  display: flex; /* 啟用 Flexbox */
+  align-items: center; /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
+  gap: 16px; /* 設定元素間距 */
+}
+
+/* 【新增】單張圖片容器 */
+.gallery-slide {
+  flex: 1; /* 使用剩餘寬度 */
+  min-width: 0; /* 避免內容撐破容器 */
+  display: flex; /* 啟用 Flexbox */
+  flex-direction: column; /* 由上往下排列 */
+  align-items: center; /* 水平置中 */
+}
+
+/* 【新增】手機截圖尺寸，覆蓋既有圖片樣式 */
+.finance-gallery .gallery-image {
+  display: block; /* 移除圖片底部空隙 */
+  width: auto; /* 保持原始比例 */
+  max-width: 100%; /* 避免超過容器寬度 */
+  height: 380px; /* 統一圖片高度 */
+  max-height: none; /* 不受原本圖片高度規則影響 */
+  object-fit: contain; /* 完整顯示手機畫面 */
+  border-radius: 10px; /* 圖片圓角 */
+  margin: 0 auto; /* 移除原本圖片的上下外距 */
+}
+
+/* 【新增】圖片標題 */
+.gallery-slide h3 {
+  margin: 18px 0 8px; /* 設定標題間距 */
+  font-size: 18px; /* 設定文字大小 */
+  color: #ffffff; /* 使用白色 */
+}
+
+/* 【新增】圖片功能說明 */
+.gallery-slide p {
+  margin: 0; /* 移除預設間距 */
+  color: #cbd5e1; /* 使用灰藍色 */
+  font-size: 14px; /* 設定文字大小 */
+  line-height: 1.7; /* 提高可讀性 */
+}
+
+/* 【新增】左右切換按鈕 */
+.gallery-arrow {
+  flex-shrink: 0; /* 避免按鈕縮小 */
+  width: 42px; /* 按鈕寬度 */
+  height: 42px; /* 按鈕高度 */
+  border: 1px solid #475569; /* 設定邊框 */
+  border-radius: 50%; /* 圓形按鈕 */
+  background-color: #334155; /* 深藍灰背景 */
+  color: #ffffff; /* 白色箭頭 */
+  font-size: 20px; /* 箭頭大小 */
+  cursor: pointer; /* 顯示手型游標 */
+  transition: background-color 0.2s ease; /* 平滑效果 */
+}
+
+/* 【新增】切換按鈕滑鼠移入效果 */
+.gallery-arrow:hover {
+  background-color: #2563eb; /* 變為藍色 */
+}
+
+/* 【新增】圖片頁碼 */
+.gallery-count {
+  margin: 20px 0 12px; /* 設定上下間距 */
+  color: #94a3b8; /* 灰藍色文字 */
+  font-size: 13px; /* 設定文字大小 */
+}
+
+/* 【新增】底部圓點容器 */
+.gallery-dots {
+  display: flex; /* 水平排列圓點 */
+  justify-content: center; /* 圓點置中 */
+  gap: 10px; /* 設定圓點間距 */
+}
+
+/* 【新增】一般圓點 */
+.gallery-dot {
+  width: 10px; /* 圓點寬度 */
+  height: 10px; /* 圓點高度 */
+  padding: 0; /* 移除預設內距 */
+  border: none; /* 移除預設邊框 */
+  border-radius: 50%; /* 設為圓形 */
+  background-color: #64748b; /* 未選取時的顏色 */
+  cursor: pointer; /* 顯示手型游標 */
+}
+
+/* 【新增】目前圖片對應的圓點 */
+.gallery-dot.active {
+  background-color: #60a5fa; /* 使用藍色標示 */
+}
+
+/* 【新增】手機版輪播排版 */
+@media (max-width: 768px) {
+  .finance-gallery {
+    padding: 24px 10px; /* 縮小內距 */
+  }
+
+  .gallery-content {
+    gap: 6px; /* 縮小箭頭與圖片間距 */
+  }
+
+  .finance-gallery .gallery-image {
+    height: 320px; /* 縮小手機畫面高度 */
+  }
+
+  .gallery-arrow {
+    width: 34px; /* 縮小按鈕寬度 */
+    height: 34px; /* 縮小按鈕高度 */
+    font-size: 16px; /* 縮小箭頭 */
+  }
+}
