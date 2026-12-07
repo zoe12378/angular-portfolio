@@ -9,45 +9,69 @@ export class ProjectService {
 
   // 【修改】更新四個作品的技術貢獻與問題解決內容
   projects = signal<Project[]>([
+    
     {
-      id: 1, // 作品 ID
-      title: 'Angular Todo App', // 作品名稱
-      description: '使用 Angular 開發任務管理系統，包含新增、編輯、刪除、篩選與 localStorage 資料保存', // 簡介
-      technologies: ['Angular', 'TypeScript', 'Signals', 'Router', 'localStorage'], // 使用技術
-      image: '/images/angular-todo.png', // 作品截圖
-      featured: true, // 首頁精選作品
+      id: 1, // 保留原本作品 ID
 
-      // 【保留】專案背景
+      title: 'Angular Todo App', // 保留作品名稱
+
+      description: '使用 Angular 22 與 TypeScript 開發待辦事項系統，整合 REST API、Signals 狀態管理、自動化測試及 Firebase Hosting 部署。', // 【修改】更新作品簡介
+
+      technologies: [ // 【修改】更新技術標籤
+        'Angular 22', // 【修改】標示 Angular 版本
+        'TypeScript', // 保留主要語言
+        'Signals', // 保留狀態管理
+        'RxJS', // 【新增】非同步資料處理
+        'REST API', // 【新增】API 串接
+        'Reactive Forms', // 【新增】表單驗證
+        'Vitest', // 【新增】單元測試
+        'Firebase Hosting' // 【新增】正式部署
+      ], // 結束技術標籤
+
+      image: '/images/angular-todo.png', // 保留作品截圖
+      featured: true, // 保留首頁精選設定
+
       background:
-        '為了熟悉 Angular 與 TypeScript 的實際應用，開發一套可管理日常待辦事項的網頁系統，並透過專案實作理解元件、資料綁定與狀態管理。',
+        '以 Angular 與 TypeScript 開發待辦事項管理系統，從基本 CRUD 功能延伸至 REST API 串接、非同步狀態處理、表單驗證與自動化測試。除了保留 JSON Server 開發環境，也透過 localStorage 建立可直接操作的線上展示版本。', // 【修改】更新專案背景
 
-      // 【保留】主要功能
-      features: [
-        '新增、編輯與刪除待辦事項', // CRUD
-        '切換待辦事項的完成狀態', // 狀態切換
-        '依照完成狀態篩選待辦事項', // 篩選功能
-        '透過 localStorage 保存資料', // 資料持久化
-      ],
+      features: [ // 【修改】更新主要功能
+        '任務新增、編輯、刪除及完成狀態切換', // 任務 CRUD
+        '全部、未完成、已完成狀態篩選', // 任務篩選
+        '全選、批次更新及清除已完成任務', // 【新增】批次操作
+        '任務備註與截止日期編輯', // 【新增】詳情功能
+        'Mock 登入、登出及路由守衛', // 【新增】模擬登入
+        'Loading、Saving 狀態及錯誤提示', // 【新增】操作回饋
+        'localStorage 資料保存與 Firebase 線上展示' // 【修改】資料持久化與部署
+      ], // 結束主要功能
 
-      // 【修改】更明確呈現實際開發內容
-      responsibilities: [
-        '使用 Angular 與 TypeScript 獨立開發待辦事項管理功能', // 前端開發
-        '運用 Angular Signals 管理任務狀態與畫面更新', // 狀態管理
-        '實作新增、編輯、刪除、篩選及完成狀態切換等互動功能', // 使用者互動
-        '整合 localStorage，完成任務資料的保存與讀取', // 資料保存
-      ],
+      responsibilities: [ // 【修改】更新個人實作項目
+        '使用 Angular Standalone Components 與 TypeScript 開發響應式網站介面', // 【修改】元件架構與 UI
+        '運用 Angular Signals、Computed 管理任務狀態與篩選資料', // 【修改】狀態管理
+        '透過 HttpClient、RxJS 串接 REST API，實作 CRUD 與非同步處理', // 【新增】API 串接
+        '使用 Reactive Forms 實作任務輸入、備註及截止日期驗證', // 【新增】表單處理
+        '建立 HTTP Interceptor，集中處理 API 錯誤及操作失敗情況', // 【新增】錯誤處理
+        '透過 Angular DI 切換 REST API 與 localStorage 資料來源', // 【新增】雙模式設計
+        '使用 Vitest 完成 44 項單元測試，並整合 GitHub Actions CI', // 【新增】測試與 CI
+        '透過 Firebase Hosting 部署正式展示網站' // 【新增】正式部署
+      ], // 結束個人實作項目
 
-      // 【修改】技術挑戰 → 解決方式 → 成果
-      challenges: [
-        '資料狀態同步：在新增、編輯及刪除任務時，需要同步更新任務列表與完成狀態。透過 Angular Signals 管理任務資料，搭配資料綁定更新畫面，讓操作結果能即時反映在介面上。', // Signals 狀態管理
+      challenges: [ // 【修改】更新技術挑戰與解決方式
 
-        '任務篩選邏輯：任務完成狀態改變時，需要同步調整目前顯示的列表。依照使用者選擇的篩選條件處理任務資料，讓全部、未完成與已完成列表顯示正確內容。', // 篩選功能
+        'API 非同步狀態管理：REST API 請求需要處理載入、儲存及失敗情況。透過 RxJS 管理請求流程，搭配 Angular Signals 更新畫面，並在操作成功後才修改任務資料，避免前端狀態與 API 結果不一致。', // 【修改】非同步資料處理
 
-        '資料持久化：一般前端狀態在頁面重新整理後會消失，因此使用 localStorage 儲存任務資料，並於初始化時讀取，讓使用者重新開啟頁面後仍可保留原有任務。', // localStorage
-      ],
+        '批次操作資料一致性：多筆 PATCH 或 DELETE 請求可能部分成功、部分失敗。透過錯誤處理及重新取得 API 資料，讓任務列表同步後端的最新狀態，降低資料顯示不一致的問題。', // 【新增】批次操作可靠性
 
-      githubUrl: 'https://github.com/zoe12378/Angular-TODO-Workspace', // GitHub 原始碼
-    },
+        '線上展示環境：原本的 REST API 需要啟動本機 JSON Server，無法直接提供面試官操作。因此透過 Angular Dependency Injection 建立雙模式架構，讓正式展示版使用 localStorage，並保留原本的 REST API 開發模式。', // 【新增】部署架構
+
+        '功能回歸與測試：隨著任務詳情、登入流程及 API 功能增加，需要確認既有功能不受影響。使用 Vitest、Angular TestBed 與 HttpTestingController 建立 44 項自動化測試，並透過 GitHub Actions 執行測試與建置。' // 【新增】測試可靠性
+
+      ], // 結束技術挑戰
+
+      githubUrl: 'https://github.com/zoe12378/Angular-TODO-Workspace', // 保留 GitHub 連結
+
+      demoUrl: 'https://angular-todo-zoe.web.app/' // 【新增】線上 Demo 網址
+    }, // 結束 Angular Todo 作品
+
 
     {
       id: 2, // 作品 ID
