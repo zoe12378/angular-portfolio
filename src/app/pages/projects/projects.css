@@ -45,14 +45,38 @@
   text-align: center; /* 文字置中 */
 }
 
-.project-card img {
-  width: 100%; /* 圖片寬度填滿卡片 */
-  height: 220px; /* 統一圖片顯示高度 */
-  object-fit: contain; /* 【修改】完整顯示圖片，不裁切 */
-  background-color: #0f172a; /* 【新增】圖片周圍的留白背景 */
+
+/* 【新增】作品圖片統一展示框 */
+.project-image {
+  width: 100%; /* 圖片區域填滿卡片寬度 */
+  aspect-ratio: 16 / 9; /* 【新增】統一為橫式展示比例 */
+  background-color: #0f172a; /* 深藍背景 */
   border-radius: 8px; /* 保留圓角 */
+  overflow: hidden; /* 隱藏超出邊界的內容 */
+  display: flex; /* 使用 Flexbox 排版 */
+  align-items: center; /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
   margin-bottom: 16px; /* 與作品名稱保持距離 */
 }
+
+/* 【修改】網站截圖採滿版顯示 */
+.project-image img {
+  display: block; /* 避免圖片下方產生空隙 */
+  width: 100%; /* 填滿展示框寬度 */
+  height: 100%; /* 填滿展示框高度 */
+  object-fit: cover; /* 網頁截圖滿版 */
+  object-position: center top; /* 優先呈現網頁上方內容 */
+}
+
+/* 【新增】手機 App 截圖特殊處理 */
+.project-image--mobile img {
+  width: auto; /* 讓圖片依照比例調整寬度 */
+  max-width: 100%; /* 避免超出容器 */
+  height: 94%; /* 保留少量上下間距 */
+  object-fit: contain; /* 完整顯示手機畫面 */
+}
+
+
 
 .project-tags {
   display: flex; /* 使用 Flexbox 排列 */
